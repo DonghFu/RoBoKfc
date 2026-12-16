@@ -67,7 +67,9 @@ def captions():
             print("WEBVTT\n", file=out)
             for i, ((start, *_), line) in enumerate(zip(CUTS, lines, strict=True)):
                 end = CUTS[i + 1][0] if i + 1 < len(CUTS) else DURATION
-                print(f"{stamp(start)} --> {stamp(end)}\n{line}\n", file=out)
+                if i:
+                    print(file=out)
+                print(f"{stamp(start)} --> {stamp(end)}\n{line}", file=out)
 
 
 def graphics(width):
@@ -182,6 +184,30 @@ def export_movie(frames):
         temp,
     )
     temp.replace(target)
+    # Deliver a lighter version on small screens. Keep the full film downloadable.
+    ffmpeg(
+        "-i",
+        target,
+        "-vf",
+        "scale=1280:-2:flags=lanczos",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "20",
+        "-preset",
+        "medium",
+        "-threads",
+        "8",
+        "-movflags",
+        "+faststart",
+        "-g",
+        FPS * 2,
+        "-force_key_frames",
+        ",".join(str(x[0]) for x in CUTS),
+        "-c:a",
+        "copy",
+        MEDIA / "robokfc-mobile.mp4",
+    )
 
 
 if __name__ == "__main__":

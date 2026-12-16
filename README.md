@@ -6,7 +6,14 @@
 <p align="center"><b>A bimanual robot takes the Crazy Thursday shift.</b></p>
 <p align="center"><a href="https://github.com/DonghFu">Donghao Fu · @DonghFu</a></p>
 
-![A simulated robot in a KFC cap and apron holds a fryer basket](docs/assets/img/cover.jpg)
+<p align="center">
+  <a href="https://donghfu.github.io/RoBoKfc/?lang=zh">中文主页</a> ·
+  <a href="https://donghfu.github.io/RoBoKfc/?lang=en">Project Page</a> ·
+  <a href="https://donghfu.github.io/RoBoKfc/?lang=zh#film">观看短片</a> ·
+  <a href="https://donghfu.github.io/RoBoKfc/assets/media/robokfc.mp4">MP4 · 1080p</a>
+</p>
+
+[![A simulated robot in a KFC cap and apron holds a fryer basket](docs/assets/img/cover.jpg)](https://donghfu.github.io/RoBoKfc/#film)
 
 ## 今天谁值班？
 
@@ -19,6 +26,16 @@
 **全片为脚本驱动的三维仿真动画。** 角色、厨房与食物由 Blender 程序化建模。双臂采用解析逆运动学，抓取、接触、气泡和油滴由脚本编排。工位切换使用剪辑，薯条装盒和托盘摆盘在镜头外完成。画面和合成音效均为创作内容，无实机拍摄、模型训练或性能评测。
 
 The film is a scripted 3D simulation with synthetic sound. Its code controls virtual geometry and cameras. It has no connection to physical kitchen equipment.
+
+## 本地打开项目页
+
+仓库已包含完整视频、字幕和交互场景。克隆后在项目根目录运行以下命令，打开 [中文页面](http://127.0.0.1:8000/?lang=zh) 或 [English page](http://127.0.0.1:8000/?lang=en) 即可观看。
+
+```sh
+python3 preview.py
+```
+
+点按分镜跳转到相应动作。播放器的字幕菜单可选中文或英文。网页会为小屏设备加载较小的 720p 视频，下载按钮始终提供 1080p 原片。在交互场景中可拖动模型或使用方向键旋转，按 Home 恢复视角。浏览器不支持 WebGL 时会显示对应剧照。
 
 ## 从源代码生成短片
 
@@ -52,7 +69,7 @@ python film/export.py
 python film/clouds.py
 ```
 
-`export.py` 合成音效、机位标识和 MP4，同时生成中英文 WebVTT 字幕及剧照。程序优先使用环境变量 `FFMPEG` 指定的可执行文件，然后查找系统 FFmpeg，最后使用 `imageio-ffmpeg` 自带的版本。导出需要支持 H.264 和 AAC 的编码器。逐帧中间文件位于 `build/`。
+`export.py` 合成音效、机位标识和两种分辨率的 MP4，同时生成中英文 WebVTT 字幕及剧照。程序优先使用环境变量 `FFMPEG` 指定的可执行文件，然后查找系统 FFmpeg，最后使用 `imageio-ffmpeg` 自带的版本。导出需要支持 H.264 和 AAC 的编码器。逐帧中间文件位于 `build/`。重新导出会替换 `docs/assets/media/` 下的成片和剧照，`clouds.py` 会更新 `docs/assets/models/` 下的点云。
 
 ## 改动分镜
 
@@ -69,4 +86,4 @@ python film/clouds.py
 
 [矢量图标](docs/assets/img/mark.svg) · [透明底 Logo](docs/assets/img/robokfc.png) · [图标制作记录](film/artwork.md)
 
-本项目为独立趣味创作，与肯德基无官方关联。品牌名称与标识用于表现故事场景。字体许可随[字体文件](docs/assets/font/)提供。
+本项目为独立趣味创作，与肯德基无官方关联。品牌名称与标识用于表现故事场景。页面设计参考 [AffordCraft](https://affordcraft.github.io/)，字体许可随[字体文件](docs/assets/font/)提供。
