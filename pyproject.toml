@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["film"]
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "RUF"]
+[tool.ruff.lint.isort]
+known-first-party = ["clouds","export","food","geometry","kitchen","materials","render","robot","sound","story","timeline"]
+[tool.ruff.lint.per-file-ignores]
+# bpy performs the module registration that makes bmesh importable.
+"film/geometry.py" = ["I001"]
+"film/export.py" = ["RUF001"]  # Chinese punctuation in the subtitle track.

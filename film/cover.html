@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RoBoKfc social preview</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(../docs/assets/font/manrope.woff2);
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: Instrument;
+        src: url(../docs/assets/font/instrument-italic.woff2);
+        font-style: italic;
+      }
+      @font-face {
+        font-family: Plex;
+        src: url(../docs/assets/font/plex.woff2);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: #07090c;
+        color: white;
+        font-family: Manrope, sans-serif;
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        width: 1200px;
+        height: 630px;
+        background: radial-gradient(circle at 38% 75%, #370f0c, transparent 59%);
+      }
+      main:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(92deg, #06070a 8%, #0a0b10f7 27%, #0a0b10e3 36%, #0a0b10b5 48%, transparent 62%),
+          linear-gradient(0deg, #06070a4d, transparent 20%);
+      }
+      .still {
+        position: absolute;
+        top: 0;
+        left: 300px;
+        mask-image: linear-gradient(90deg, transparent, black 19%);
+        width: 1120px;
+        height: 630px;
+        z-index: -2;
+      }
+      article {
+        position: absolute;
+        left: 64px;
+        top: 64px;
+      }
+      header {
+        font:
+          17px Plex,
+          monospace;
+        letter-spacing: 0.11em;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: #92eefa;
+      }
+      header img {
+        width: 53px;
+      }
+      h1 {
+        font-size: 134px;
+        line-height: 1.2;
+        letter-spacing: -0.05em;
+        font-weight: 800;
+        margin: 58px 0 10px;
+      }
+      h1 span {
+        padding-right: 12px;
+        margin-left: 0.023em;
+        background-image: linear-gradient(125deg, #ff8b53, #ff243f 90%);
+        color: transparent;
+        background-clip: text;
+      }
+      p {
+        font-size: 36px;
+        font-weight: 530;
+        letter-spacing: -0.04em;
+        line-height: 1.22;
+        color: #ebedf3;
+      }
+      em {
+        font-family: Instrument, serif;
+        font-weight: 400;
+        letter-spacing: 0;
+        font-size: 1.15em;
+        color: white;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 600;
+        position: absolute;
+        bottom: 58px;
+        left: 68px;
+        font-size: 22px;
+      }
+      footer span {
+        color: #b5bdce;
+        font:
+          17px Plex,
+          monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="still" src="../docs/assets/media/start.jpg" alt="" />
+      <article>
+        <header>
+          <img src="../docs/assets/img/mark.svg" alt="" /> ROBOTICS &nbsp; / &nbsp; SIMULATION
+        </header>
+        <h1>RoBo<span>Kfc</span></h1>
+        <p>A bimanual robot takes<br />the <em>Crazy Thursday</em> shift.</p>
+      </article>
+      <footer>Donghao Fu <span>·&nbsp; @DonghFu</span></footer>
+    </main>
+  </body>
+</html>
